@@ -14,7 +14,7 @@ chmod +x bootstrap.sh
 Apply Ingress configuration
 
 command:
-kubectl apply -f .infrastructure/ingress/ingress.yml
+kubectl apply -f ./infrastructure/ingress/ingress.yml
 
 
 Validate the application
