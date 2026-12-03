@@ -17,4 +17,11 @@ kubectl apply -f .infrastructure/app/deployment.yml
 
 # Install Ingress Controller
 kubectl apply -f https://raw.githubusercontent.com/kubernetes/ingress-nginx/main/deploy/static/provider/kind/deploy.yaml
-kubectl apply -f .infrastructure/ingress/ingress.yml
+
+# Run the controller on the control-plane node: only its port 80 is mapped to localhost
+kubectl patch deployment ingress-nginx-controller -n ingress-nginx -p '{"spec":{"template":{"spec":{"nodeSelector":{"ingress-ready":"true"}}}}}'
+
+# Wait until the controller is ready, otherwise applying the Ingress can fail
+kubectl rollout status deployment ingress-nginx-controller -n ingress-nginx --timeout=300s
+
+kubectl apply -f infrastructure/ingress/ingress.yml

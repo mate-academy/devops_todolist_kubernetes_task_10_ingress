@@ -11,30 +11,17 @@ Run all commands from the project root. On Windows, use Git Bash.
    kind create cluster --config cluster.yml
    ```
 
-2. Deploy the app, the database and the ingress controller:
+2. Deploy the app, the database, the ingress controller and the Ingress:
 
    ```bash
    bash bootstrap.sh
    ```
 
-3. Move the controller to the control-plane node:
+   The script also moves the controller to the control-plane node, because port 80 on your
+   computer is only connected to this node. Then it waits for the controller to start, so it
+   can take a few minutes.
 
-   ```bash
-   kubectl patch deployment ingress-nginx-controller -n ingress-nginx \
-     -p '{"spec":{"template":{"spec":{"nodeSelector":{"ingress-ready":"true"}}}}}'
-   kubectl rollout status deployment ingress-nginx-controller -n ingress-nginx
-   ```
-
-   Port 80 on your computer is only connected to this node. If the controller starts on
-   a worker, `http://localhost` won't respond.
-
-4. Apply the Ingress:
-
-   ```bash
-   kubectl apply -f .infrastructure/ingress/ingress.yml
-   ```
-
-   If you get a `failed calling webhook` error, wait half a minute and run it again.
+   If you get a `failed calling webhook` error at the end, wait half a minute and run the script again.
 
 ## Check
 
@@ -59,8 +46,8 @@ Run all commands from the project root. On Windows, use Git Bash.
 
 ## If something doesn't work
 
-- **The page doesn't open at all.** The controller is most likely not on the control-plane node. Repeat step 3 of "Run".
-- **404 from nginx.** The controller works but doesn't know where to send the request. Check that you applied the Ingress (step 4).
+- **The page doesn't open at all.** The controller is most likely not on the control-plane node. Run `bash bootstrap.sh` again.
+- **404 from nginx.** The controller works but doesn't know where to send the request. Check that the Ingress exists: `kubectl get ingress -n todoapp`. If it doesn't, run `kubectl apply -f infrastructure/ingress/ingress.yml`.
 - **503 from nginx.** The app isn't ready yet. Check the pods in `todoapp` and wait a little.
 
 ## Clean up
