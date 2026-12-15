@@ -18,7 +18,7 @@ The Ingress configuration should:
 Apply the manifest:
 
 ```bash
-kubectl apply -f .infrastructure/ingress.yml
+kubectl apply -f .infrastructure/ingress/ingress.yml
 ```
 
 Verify that the resource was created:
@@ -118,6 +118,27 @@ Expected behavior:
 - The application should return its expected HTTP response.
 
 Note: The exact HTTP status code depends on the application's routes and implementation. A `404` from the application does not necessarily mean Ingress routing failed.
+
+### 6.1 Browser Console Validation
+
+Open the application in a browser:
+
+```text
+http://localhost
+```
+
+Open Developer Tools (`F12`) and navigate to the **Console** and **Network** tabs.
+
+Verify the following:
+
+1. The application loads at `http://localhost`.
+2. Inspect browser console messages for HTTP 404 errors.
+3. Inspect the Network tab and verify that application resources (JavaScript, CSS, images, API requests, etc.) do not return HTTP 404 responses.
+4. Confirm that all required frontend resources and application requests are successfully resolved.
+
+**Important:** An application-level HTTP 404 response does not waive this requirement. Even if the application intentionally returns a 404 for a particular route, the browser console must still be checked, and unexpected 404 responses from frontend resources or application requests must be resolved.
+
+The validation requirement is that the browser console contains no unexpected 404 errors when accessing `http://localhost`.
 
 ## 7. Troubleshooting
 
