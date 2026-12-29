@@ -38,7 +38,7 @@ kubectl get pods -A
 The Ingress routes all requests from `http://localhost` to `todoapp-service`:
 
 ```bash
-kubectl apply -f .infrastructure/ingress/ingress.yml
+kubectl apply -f infrastructure/ingress/ingress.yml
 ```
 
 ## 6. Validate the result
